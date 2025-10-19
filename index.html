@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - DE Education</title>
+    <link rel="icon" type="image/png" href="logo.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gradient-to-br from-gray-50 to-gray-100">
+    <div class="flex h-screen">
+        <!-- Enhanced Sidebar -->
+        <aside class="w-64 bg-gradient-to-b from-emerald-800 to-emerald-900 text-white flex flex-col shadow-2xl relative overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-br from-emerald-600/20 to-transparent"></div>
+            <div class="p-4 border-b border-emerald-700/50 sidebar-logo z-10">
+                <a href="index.html" class="flex items-center space-x-3">
+                    <img src="images/logo-white.png" alt="DE Education Logo" class="h-10 transition-all duration-300 hover:scale-110">
+                    <span class="text-xl font-bold bg-gradient-to-r from-white to-emerald-200 bg-clip-text text-transparent">Education</span>
+                </a>
+            </div>
+            <nav class="flex-grow p-4 z-10">
+                <a href="index.html" class="nav-link active group">
+                    <div class="flex items-center">
+                        <i class="fas fa-home text-lg group-hover:scale-110"></i>
+                        <span class="ml-3 font-medium">Dashboard</span>
+                    </div>
+                    <div class="nav-glow absolute inset-0 bg-white/10 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                </a>
+                <a href="papers.html" class="nav-link group">
+                    <div class="flex items-center">
+                        <i class="fas fa-file-alt text-lg group-hover:scale-110"></i>
+                        <span class="ml-3 font-medium">Past Papers</span>
+                    </div>
+                </a>
+                <a href="timetables.html" class="nav-link group">
+                    <div class="flex items-center">
+                        <i class="fas fa-calendar-alt text-lg group-hover:scale-110"></i>
+                        <span class="ml-3 font-medium">Timetables</span>
+                    </div>
+                </a>
+                <a href="results.html" class="nav-link group">
+                    <div class="flex items-center">
+                        <i class="fas fa-poll text-lg group-hover:scale-110"></i>
+                        <span class="ml-3 font-medium">Exam Results</span>
+                    </div>
+                </a>
+                <a href="notices.html" class="nav-link group">
+                    <div class="flex items-center">
+                        <i class="fas fa-bullhorn text-lg group-hover:scale-110"></i>
+                        <span class="ml-3 font-medium">Notices</span>
+                    </div>
+                </a>
+                <a href="contact.html" class="nav-link group">
+                    <div class="flex items-center">
+                        <i class="fas fa-envelope text-lg group-hover:scale-110"></i>
+                        <span class="ml-3 font-medium">Contact Us</span>
+                    </div>
+                </a>
+            </nav>
+        </aside>
+        
+        <!-- Main Content -->
+        <div class="flex-1 flex flex-col overflow-hidden">
+            <!-- Enhanced Header -->
+            <header class="bg-white/80 backdrop-blur-lg shadow-lg p-4 flex justify-between items-center border-b border-gray-200/60 z-20">
+                <div>
+                    <h2 class="text-2xl font-bold bg-gradient-to-r from-emerald-600 to-emerald-800 bg-clip-text text-transparent">Dashboard</h2>
+                    <p class="text-sm text-gray-500 mt-1">Welcome to your learning dashboard</p>
+                </div>
+                <div class="relative">
+                    <button id="user-menu-button" class="flex items-center space-x-3 bg-white/80 backdrop-blur-sm px-4 py-2 rounded-2xl shadow-lg border border-gray-200/60 hover:shadow-xl transition-all duration-300 hover:scale-105">
+                        <div class="relative">
+                            <img id="user-avatar" src="" alt="User Avatar" class="w-12 h-12 rounded-full bg-gradient-to-br from-emerald-400 to-emerald-600 border-2 border-white shadow-lg">
+                            <div class="absolute -bottom-1 -right-1 w-4 h-4 bg-green-400 border-2 border-white rounded-full"></div>
+                        </div>
+                        <div class="text-left">
+                            <span id="user-name" class="font-semibold text-gray-800 block">Loading...</span>
+                            <span class="text-xs text-emerald-600 font-medium">Online</span>
+                        </div>
+                        <i class="fas fa-chevron-down text-gray-400 text-sm transition-transform duration-300"></i>
+                    </button>
+                    <div id="user-menu" class="hidden absolute right-0 mt-3 w-56 bg-white/95 backdrop-blur-lg rounded-2xl shadow-2xl border border-gray-200/60 py-2 z-30">
+                        <a href="my-account.html" class="flex items-center px-4 py-3 text-sm text-gray-700 hover:bg-emerald-50/80 transition-all duration-200 group">
+                            <i class="fas fa-user-circle text-emerald-600 mr-3 group-hover:scale-110 transition-transform"></i>
+                            <span class="font-medium">My Account</span>
+                        </a>
+                        <a href="#" id="logout-btn" class="flex items-center px-4 py-3 text-sm text-gray-700 hover:bg-red-50/80 transition-all duration-200 group">
+                            <i class="fas fa-sign-out-alt text-red-500 mr-3 group-hover:scale-110 transition-transform"></i>
+                            <span class="font-medium">Logout</span>
+                        </a>
+                    </div>
+                </div>
+            </header>
+            
+            <!-- Enhanced Page Content -->
+            <main id="main-content" class="flex-grow p-8 overflow-auto" style="opacity: 0;">
+                <!-- Welcome Banner -->
+                <div class="bg-gradient-to-r from-emerald-500 to-emerald-600 rounded-3xl p-8 mb-8 text-white shadow-2xl relative overflow-hidden">
+                    <div class="absolute inset-0 bg-gradient-to-br from-white/10 to-transparent"></div>
+                    <div class="relative z-10">
+                        <h1 class="text-3xl font-bold mb-2">Welcome back, <span id="welcome-name" class="bg-white/20 px-2 py-1 rounded-lg">Student</span>! 👋</h1>
+                        <p class="text-emerald-100 text-lg">Ready to continue your learning journey? Access all your resources below.</p>
+                    </div>
+                    <div class="absolute -right-4 -bottom-4 w-32 h-32 bg-white/10 rounded-full"></div>
+                    <div class="absolute -right-8 -bottom-8 w-40 h-40 bg-white/5 rounded-full"></div>
+                </div>
+
+                <!-- Quick Access Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                    <a href="papers.html" class="quick-card group relative overflow-hidden" style="--tw-gradient-from: #3b82f6; --tw-gradient-to: #1d4ed8;">
+                        <div class="absolute inset-0 bg-gradient-to-br from-blue-500 to-blue-700"></div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
+                        <div class="relative z-10 text-center p-6">
+                            <div class="w-16 h-16 bg-white/20 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
+                                <i class="fas fa-file-alt text-3xl text-white"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-2">Past Papers</h3>
+                            <p class="text-blue-100 text-sm">Access previous exam papers</p>
+                        </div>
+                        <div class="absolute bottom-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity">
+                            <i class="fas fa-arrow-right text-white/80 text-lg"></i>
+                        </div>
+                    </a>
+
+                    <a href="timetables.html" class="quick-card group relative overflow-hidden" style="--tw-gradient-from: #10b981; --tw-gradient-to: #047857;">
+                        <div class="absolute inset-0 bg-gradient-to-br from-green-500 to-green-700"></div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
+                        <div class="relative z-10 text-center p-6">
+                            <div class="w-16 h-16 bg-white/20 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
+                                <i class="fas fa-calendar-alt text-3xl text-white"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-2">Timetables</h3>
+                            <p class="text-green-100 text-sm">Exam schedules & dates</p>
+                        </div>
+                        <div class="absolute bottom-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity">
+                            <i class="fas fa-arrow-right text-white/80 text-lg"></i>
+                        </div>
+                    </a>
+
+                    <a href="results.html" class="quick-card group relative overflow-hidden" style="--tw-gradient-from: #f59e0b; --tw-gradient-to: #d97706;">
+                        <div class="absolute inset-0 bg-gradient-to-br from-yellow-500 to-yellow-600"></div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
+                        <div class="relative z-10 text-center p-6">
+                            <div class="w-16 h-16 bg-white/20 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
+                                <i class="fas fa-poll text-3xl text-white"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-2">Exam Results</h3>
+                            <p class="text-yellow-100 text-sm">Check your results</p>
+                        </div>
+                        <div class="absolute bottom-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity">
+                            <i class="fas fa-arrow-right text-white/80 text-lg"></i>
+                        </div>
+                    </a>
+
+                    <a href="notices.html" class="quick-card group relative overflow-hidden" style="--tw-gradient-from: #ef4444; --tw-gradient-to: #dc2626;">
+                        <div class="absolute inset-0 bg-gradient-to-br from-red-500 to-red-600"></div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
+                        <div class="relative z-10 text-center p-6">
+                            <div class="w-16 h-16 bg-white/20 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
+                                <i class="fas fa-bullhorn text-3xl text-white"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-2">Notices</h3>
+                            <p class="text-red-100 text-sm">Latest announcements</p>
+                        </div>
+                        <div class="absolute bottom-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity">
+                            <i class="fas fa-arrow-right text-white/80 text-lg"></i>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Recent Activity Section -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <!-- Recent Notices -->
+                    <div class="card group hover:shadow-2xl transition-all duration-500">
+                        <div class="flex items-center justify-between mb-6">
+                            <h3 class="text-xl font-bold text-gray-800">Recent Notices</h3>
+                            <a href="notices.html" class="text-emerald-600 hover:text-emerald-700 font-medium text-sm flex items-center group">
+                                View All
+                                <i class="fas fa-arrow-right ml-1 group-hover:translate-x-1 transition-transform"></i>
+                            </a>
+                        </div>
+                        <div class="space-y-4">
+                            <div class="notice-item group/item hover:shadow-lg">
+                                <div class="notice-icon">
+                                    <i class="fas fa-bullhorn text-emerald-500 group-hover/item:scale-110"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <h4 class="font-semibold text-gray-800 group-hover/item:text-emerald-700">New Papers Added</h4>
+                                    <p class="text-sm text-gray-600 mt-1">2023 A/L papers are now available for download</p>
+                                    <p class="text-xs text-gray-400 mt-2">2 hours ago</p>
+                                </div>
+                            </div>
+                            <div class="notice-item group/item hover:shadow-lg">
+                                <div class="notice-icon">
+                                    <i class="fas fa-calendar text-blue-500 group-hover/item:scale-110"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <h4 class="font-semibold text-gray-800 group-hover/item:text-blue-700">Exam Schedule Update</h4>
+                                    <p class="text-sm text-gray-600 mt-1">Revised timetable for 2025 exams released</p>
+                                    <p class="text-xs text-gray-400 mt-2">1 day ago</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Stats -->
+                    <div class="card group hover:shadow-2xl transition-all duration-500">
+                        <h3 class="text-xl font-bold text-gray-800 mb-6">Quick Stats</h3>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="bg-gradient-to-br from-blue-50 to-blue-100 rounded-2xl p-4 text-center group-hover:scale-105 transition-transform">
+                                <div class="w-12 h-12 bg-blue-500 rounded-xl flex items-center justify-center mx-auto mb-2">
+                                    <i class="fas fa-file-pdf text-white text-lg"></i>
+                                </div>
+                                <p class="text-2xl font-bold text-blue-600">24</p>
+                                <p class="text-sm text-blue-700 font-medium">Papers Available</p>
+                            </div>
+                            <div class="bg-gradient-to-br from-green-50 to-green-100 rounded-2xl p-4 text-center group-hover:scale-105 transition-transform">
+                                <div class="w-12 h-12 bg-green-500 rounded-xl flex items-center justify-center mx-auto mb-2">
+                                    <i class="fas fa-calendar-check text-white text-lg"></i>
+                                </div>
+                                <p class="text-2xl font-bold text-green-600">3</p>
+                                <p class="text-sm text-green-700 font-medium">Upcoming Exams</p>
+                            </div>
+                            <div class="bg-gradient-to-br from-yellow-50 to-yellow-100 rounded-2xl p-4 text-center group-hover:scale-105 transition-transform">
+                                <div class="w-12 h-12 bg-yellow-500 rounded-xl flex items-center justify-center mx-auto mb-2">
+                                    <i class="fas fa-bullhorn text-white text-lg"></i>
+                                </div>
+                                <p class="text-2xl font-bold text-yellow-600">12</p>
+                                <p class="text-sm text-yellow-700 font-medium">New Notices</p>
+                            </div>
+                            <div class="bg-gradient-to-br from-purple-50 to-purple-100 rounded-2xl p-4 text-center group-hover:scale-105 transition-transform">
+                                <div class="w-12 h-12 bg-purple-500 rounded-xl flex items-center justify-center mx-auto mb-2">
+                                    <i class="fas fa-download text-white text-lg"></i>
+                                </div>
+                                <p class="text-2xl font-bold text-purple-600">47</p>
+                                <p class="text-sm text-purple-700 font-medium">Total Downloads</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+    <script type="module" src="auth.js"></script>
+    <script type="module" src="main.js"></script>
+    <script>
+        // Update welcome message with user's name
+        document.addEventListener('DOMContentLoaded', () => {
+            setTimeout(() => {
+                const userName = document.getElementById('user-name').textContent;
+                if (userName !== 'Loading...') {
+                    document.getElementById('welcome-name').textContent = userName.split(' ')[0];
+                }
+            }, 1000);
+        });
+    </script>
+    <style>
+        .nav-glow {
+            filter: blur(8px);
+        }
+        .quick-card {
+            border-radius: 1.5rem;
+            min-height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .quick-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left 0.6s;
+        }
+        .quick-card:hover::before {
+            left: 100%;
+        }
+    </style>
+</body>
+</html>

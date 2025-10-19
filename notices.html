@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notices - DE Education</title>
+    <link rel="icon" type="image/png" href="logo.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gradient-to-br from-gray-50 to-red-50/30">
+    <div class="flex h-screen">
+        <!-- Enhanced Sidebar -->
+        <aside class="w-64 bg-gradient-to-b from-emerald-800 to-emerald-900 text-white flex flex-col shadow-2xl">
+            <div class="p-4 border-b border-emerald-700/50 sidebar-logo">
+                <a href="index.html" class="flex items-center space-x-3">
+                    <img src="images/logo-white.png" alt="DE Education Logo" class="h-10">
+                    <span class="text-xl font-bold">Education</span>
+                </a>
+            </div>
+            <nav class="flex-grow p-4">
+                <a href="index.html" class="nav-link group">
+                    <i class="fas fa-home group-hover:scale-110"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="papers.html" class="nav-link group">
+                    <i class="fas fa-file-alt group-hover:scale-110"></i>
+                    <span>Past Papers</span>
+                </a>
+                <a href="timetables.html" class="nav-link group">
+                    <i class="fas fa-calendar-alt group-hover:scale-110"></i>
+                    <span>Timetables</span>
+                </a>
+                <a href="results.html" class="nav-link group">
+                    <i class="fas fa-poll group-hover:scale-110"></i>
+                    <span>Exam Results</span>
+                </a>
+                <a href="notices.html" class="nav-link active group">
+                    <i class="fas fa-bullhorn group-hover:scale-110"></i>
+                    <span>Notices</span>
+                </a>
+                <a href="contact.html" class="nav-link group">
+                    <i class="fas fa-envelope group-hover:scale-110"></i>
+                    <span>Contact Us</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="flex-1 flex flex-col overflow-hidden">
+            <!-- Enhanced Header -->
+            <header class="bg-white/80 backdrop-blur-lg shadow-lg p-4 flex justify-between items-center border-b border-gray-200/60">
+                <div>
+                    <h2 class="text-2xl font-bold bg-gradient-to-r from-emerald-600 to-red-600 bg-clip-text text-transparent">Notices & Announcements</h2>
+                    <p class="text-sm text-gray-500 mt-1">Stay updated with the latest news and important announcements</p>
+                </div>
+                <div class="relative">
+                    <button id="user-menu-button" class="flex items-center space-x-3 bg-white/80 backdrop-blur-sm px-4 py-2 rounded-2xl shadow-lg border border-gray-200/60 hover:shadow-xl transition-all duration-300">
+                        <img id="user-avatar" src="" alt="User Avatar" class="w-10 h-10 rounded-full border-2 border-white shadow-lg">
+                        <span id="user-name" class="font-semibold text-gray-800">Loading...</span>
+                        <i class="fas fa-chevron-down text-gray-400 text-sm"></i>
+                    </button>
+                    <div id="user-menu" class="hidden absolute right-0 mt-3 w-48 bg-white/95 backdrop-blur-lg rounded-2xl shadow-2xl border border-gray-200/60 py-2 z-10">
+                        <a href="my-account.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-emerald-50/80 transition-all duration-200">My Account</a>
+                        <a href="#" id="logout-btn" class="block px-4 py-2 text-sm text-gray-700 hover:bg-red-50/80 transition-all duration-200">Logout</a>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Enhanced Page Content -->
+            <main id="main-content" class="flex-grow p-6 overflow-auto opacity-0">
+                <div class="max-w-6xl mx-auto space-y-8">
+                    <!-- Important Notice Banner -->
+                    <div class="card group hover:shadow-2xl transition-all duration-500 bg-gradient-to-r from-red-50 to-pink-50/50 border border-red-200/60 relative overflow-hidden">
+                        <div class="absolute top-4 right-4">
+                            <span class="bg-red-500 text-white text-xs px-3 py-1 rounded-full font-bold animate-pulse">URGENT</span>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="w-16 h-16 bg-red-500 rounded-2xl flex items-center justify-center mr-4 flex-shrink-0 group-hover:scale-110 transition-transform">
+                                <i class="fas fa-exclamation-triangle text-white text-2xl"></i>
+                            </div>
+                            <div class="flex-1">
+                                <h3 class="text-2xl font-bold text-red-800 mb-3">2025 A/L Examination Schedule Update</h3>
+                                <p class="text-red-700 mb-4">Important changes have been made to the 2025 G.C.E. Advanced Level examination schedule. All students are advised to download the revised timetable immediately.</p>
+                                <div class="flex flex-wrap gap-3">
+                                    <span class="bg-red-100 text-red-700 px-3 py-1 rounded-lg text-sm font-medium">Schedule Change</span>
+                                    <span class="bg-red-100 text-red-700 px-3 py-1 rounded-lg text-sm font-medium">Important</span>
+                                    <span class="bg-red-100 text-red-700 px-3 py-1 rounded-lg text-sm font-medium">All Streams</span>
+                                </div>
+                                <div class="mt-4 flex items-center text-red-600 text-sm">
+                                    <i class="fas fa-clock mr-2"></i>
+                                    <span>Posted: August 25, 2025 | Deadline: September 10, 2025</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Notices List -->
+                    <div class="space-y-6">
+                        <div class="card group hover:shadow-2xl transition-all duration-500">
+                            <h3 class="text-xl font-bold text-gray-800 mb-6 flex items-center">
+                                <i class="fas fa-bullhorn text-emerald-600 mr-3"></i>
+                                Latest Announcements
+                            </h3>
+                            <div id="notices-list" class="space-y-4"></div>
+                        </div>
+                    </div>
+
+                    <!-- Archive Section -->
+                    <div class="card group hover:shadow-2xl transition-all duration-500">
+                        <h3 class="text-xl font-bold text-gray-800 mb-6 flex items-center">
+                            <i class="fas fa-archive text-blue-600 mr-3"></i>
+                            Notice Archive
+                        </h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                            <div class="bg-gradient-to-br from-blue-50 to-blue-100/50 rounded-2xl p-6 text-center group/item hover:shadow-lg transition-all duration-300 cursor-pointer">
+                                <div class="w-12 h-12 bg-blue-500 rounded-xl flex items-center justify-center mx-auto mb-3 group-hover/item:scale-110 transition-transform">
+                                    <i class="fas fa-calendar text-white text-lg"></i>
+                                </div>
+                                <h4 class="font-semibold text-blue-800 mb-2">2024 Archive</h4>
+                                <p class="text-blue-600 text-sm">Previous year notices and announcements</p>
+                                <span class="text-blue-500 text-xs mt-2 block">24 Notices</span>
+                            </div>
+                            <div class="bg-gradient-to-br from-green-50 to-green-100/50 rounded-2xl p-6 text-center group/item hover:shadow-lg transition-all duration-300 cursor-pointer">
+                                <div class="w-12 h-12 bg-green-500 rounded-xl flex items-center justify-center mx-auto mb-3 group-hover/item:scale-110 transition-transform">
+                                    <i class="fas fa-file-pdf text-white text-lg"></i>
+                                </div>
+                                <h4 class="font-semibold text-green-800 mb-2">Exam Circulars</h4>
+                                <p class="text-green-600 text-sm">Official examination circulars</p>
+                                <span class="text-green-500 text-xs mt-2 block">18 Documents</span>
+                            </div>
+                            <div class="bg-gradient-to-br from-purple-50 to-purple-100/50 rounded-2xl p-6 text-center group/item hover:shadow-lg transition-all duration-300 cursor-pointer">
+                                <div class="w-12 h-12 bg-purple-500 rounded-xl flex items-center justify-center mx-auto mb-3 group-hover/item:scale-110 transition-transform">
+                                    <i class="fas fa-university text-white text-lg"></i>
+                                </div>
+                                <h4 class="font-semibold text-purple-800 mb-2">Department Updates</h4>
+                                <p class="text-purple-600 text-sm">Updates from Department of Exams</p>
+                                <span class="text-purple-500 text-xs mt-2 block">32 Updates</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+    <script type="module" src="auth.js"></script>
+    <script type="module" src="main.js"></script>
+    <script>
+        const noticesData = [
+            { 
+                date: '2025-08-20', 
+                title: 'New Past Papers Added', 
+                content: '2023 G.C.E. Advanced Level papers for all streams are now available for download. Includes marking schemes.', 
+                source: 'DE Education', 
+                type: 'update',
+                priority: 'high'
+            },
+            { 
+                date: '2025-08-15', 
+                title: 'Exam Schedule Released', 
+                content: 'Official timetable for 2025 G.C.E. Advanced Level examination is now live. Download from timetables section.', 
+                source: 'Dept. of Examinations', 
+                type: 'announcement',
+                priority: 'high'
+            },
+            { 
+                date: '2025-08-10', 
+                title: 'Website Maintenance', 
+                content: 'Scheduled maintenance on August 15, 2025 from 2:00 AM to 4:00 AM. Service may be temporarily unavailable.', 
+                source: 'DE Education', 
+                type: 'maintenance',
+                priority: 'medium'
+            },
+            { 
+                date: '2025-08-05', 
+                title: 'New Features Added', 
+                content: 'Enhanced user dashboard with quick stats and improved navigation now available.', 
+                source: 'DE Education', 
+                type: 'update',
+                priority: 'medium'
+            },
+            { 
+                date: '2025-08-01', 
+                title: 'Contact Information Update', 
+                content: 'Updated contact information for Department of Examinations regional offices.', 
+                source: 'Dept. of Examinations', 
+                type: 'information',
+                priority: 'low'
+            }
+        ];
+
+        const noticesListEl = document.getElementById('notices-list');
+        
+        // Function to get priority color
+        const getPriorityColor = (priority) => {
+            switch(priority) {
+                case 'high': return 'red';
+                case 'medium': return 'yellow';
+                case 'low': return 'green';
+                default: return 'gray';
+            }
+        };
+
+        // Function to get type icon
+        const getTypeIcon = (type) => {
+            switch(type) {
+                case 'update': return 'fas fa-sync-alt';
+                case 'announcement': return 'fas fa-bullhorn';
+                case 'maintenance': return 'fas fa-tools';
+                case 'information': return 'fas fa-info-circle';
+                default: return 'fas fa-bell';
+            }
+        };
+
+        // Function to get type color
+        const getTypeColor = (type) => {
+            switch(type) {
+                case 'update': return 'blue';
+                case 'announcement': return 'purple';
+                case 'maintenance': return 'orange';
+                case 'information': return 'green';
+                default: return 'gray';
+            }
+        };
+
+        // Render notices
+        noticesListEl.innerHTML = '';
+        noticesData.forEach((notice, index) => { 
+            const priorityColor = getPriorityColor(notice.priority);
+            const typeIcon = getTypeIcon(notice.type);
+            const typeColor = getTypeColor(notice.type);
+            
+            const noticeDiv = document.createElement('div'); 
+            noticeDiv.className = 'notice-item group/item hover:shadow-lg transition-all duration-300'; 
+            noticeDiv.style.opacity = 0; 
+            noticeDiv.style.animation = `fadeInUp 0.5s ease ${index * 0.1}s forwards`; 
+            noticeDiv.innerHTML = `
+                <div class="notice-icon">
+                    <i class="${typeIcon} text-${typeColor}-500 group-hover/item:scale-110 transition-transform"></i>
+                </div>
+                <div class="flex-1">
+                    <div class="flex items-start justify-between mb-2">
+                        <h4 class="font-semibold text-gray-800 group-hover/item:text-${typeColor}-700 text-lg">${notice.title}</h4>
+                        <div class="flex items-center space-x-2">
+                            <span class="bg-${priorityColor}-100 text-${priorityColor}-700 text-xs px-2 py-1 rounded-full font-medium capitalize">
+                                ${notice.priority}
+                            </span>
+                            <span class="bg-${typeColor}-100 text-${typeColor}-700 text-xs px-2 py-1 rounded-full font-medium">
+                                ${notice.type}
+                            </span>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mt-1">${notice.content}</p>
+                    <div class="flex items-center justify-between mt-3">
+                        <div class="flex items-center space-x-4 text-sm">
+                            <span class="text-gray-500 flex items-center">
+                                <i class="fas fa-source mr-1"></i>
+                                ${notice.source}
+                            </span>
+                            <span class="text-gray-400 flex items-center">
+                                <i class="fas fa-calendar mr-1"></i>
+                                ${new Date(notice.date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
+                            </span>
+                        </div>
+                        <button class="text-${typeColor}-600 hover:text-${typeColor}-700 font-medium text-sm flex items-center group/btn">
+                            Read More
+                            <i class="fas fa-chevron-right ml-1 text-xs group-hover/btn:translate-x-1 transition-transform"></i>
+                        </button>
+                    </div>
+                </div>
+            `; 
+            noticesListEl.appendChild(noticeDiv); 
+        });
+    </script>
+</body>
+</html>

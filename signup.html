@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - DE Education</title>
+    <link rel="icon" type="image/png" href="logo.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50 flex items-center justify-center min-h-screen p-4">
+    <!-- Background Elements -->
+    <div class="absolute inset-0 overflow-hidden pointer-events-none">
+        <div class="absolute -top-40 -left-40 w-80 h-80 bg-blue-200 rounded-full blur-3xl opacity-30"></div>
+        <div class="absolute -bottom-40 -right-40 w-80 h-80 bg-purple-200 rounded-full blur-3xl opacity-30"></div>
+        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-pink-200 rounded-full blur-3xl opacity-20"></div>
+    </div>
+
+    <!-- Signup Container -->
+    <div class="w-full max-w-md p-8 space-y-8 bg-white/80 backdrop-blur-lg rounded-3xl shadow-2xl border border-white/20 fade-in relative z-10">
+        <!-- Header -->
+        <div class="space-y-6 text-center">
+            <div class="flex justify-center">
+                <img src="images/logo.png" alt="DE Education Logo" class="h-16 transition-transform duration-300 hover:scale-110">
+            </div>
+            <div>
+                <h1 class="text-3xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">Create Account</h1>
+                <p class="text-gray-500 mt-2">Join thousands of students accessing quality education</p>
+            </div>
+        </div>
+
+        <!-- Progress Steps -->
+        <div class="flex items-center justify-between mb-8">
+            <div class="flex items-center space-x-3">
+                <div class="w-8 h-8 bg-emerald-500 rounded-full flex items-center justify-center text-white font-bold text-sm">1</div>
+                <span class="text-sm font-medium text-emerald-600">Details</span>
+            </div>
+            <div class="flex-1 h-1 bg-gray-200 mx-4"></div>
+            <div class="flex items-center space-x-3">
+                <div class="w-8 h-8 bg-gray-300 rounded-full flex items-center justify-center text-gray-500 font-bold text-sm">2</div>
+                <span class="text-sm font-medium text-gray-500">Verify</span>
+            </div>
+        </div>
+
+        <!-- Signup Form -->
+        <form id="signup-form" class="space-y-6">
+            <div class="space-y-4">
+                <div>
+                    <label for="name" class="block text-sm font-semibold text-gray-700 mb-3">Full Name</label>
+                    <div class="relative">
+                        <i class="fas fa-user absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                        <input type="text" id="name" name="name" required 
+                               class="form-input pl-12 focus:pl-4 transition-all duration-300" 
+                               placeholder="Enter your full name">
+                    </div>
+                </div>
+                <div>
+                    <label for="email" class="block text-sm font-semibold text-gray-700 mb-3">Email Address</label>
+                    <div class="relative">
+                        <i class="fas fa-envelope absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                        <input type="email" id="email" name="email" required 
+                               class="form-input pl-12 focus:pl-4 transition-all duration-300" 
+                               placeholder="your@email.com">
+                    </div>
+                </div>
+                <div>
+                    <label for="password" class="block text-sm font-semibold text-gray-700 mb-3">Password</label>
+                    <div class="relative">
+                        <i class="fas fa-lock absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                        <input type="password" id="password" name="password" required 
+                               class="form-input pl-12 focus:pl-4 transition-all duration-300" 
+                               placeholder="Create a strong password">
+                        <button type="button" class="absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                    <div class="mt-2 space-y-2">
+                        <div class="flex items-center space-x-2">
+                            <div class="w-2 h-2 bg-gray-300 rounded-full"></div>
+                            <span class="text-xs text-gray-500">At least 8 characters</span>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <div class="w-2 h-2 bg-gray-300 rounded-full"></div>
+                            <span class="text-xs text-gray-500">One uppercase letter</span>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <div class="w-2 h-2 bg-gray-300 rounded-full"></div>
+                            <span class="text-xs text-gray-500">One number</span>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <label for="confirm-password" class="block text-sm font-semibold text-gray-700 mb-3">Confirm Password</label>
+                    <div class="relative">
+                        <i class="fas fa-lock absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                        <input type="password" id="confirm-password" name="confirm-password" required 
+                               class="form-input pl-12 focus:pl-4 transition-all duration-300" 
+                               placeholder="Confirm your password">
+                    </div>
+                </div>
+            </div>
+
+            <div class="space-y-4">
+                <label class="flex items-start space-x-3 cursor-pointer">
+                    <div class="relative mt-1">
+                        <input type="checkbox" class="sr-only" id="terms" required>
+                        <div class="w-5 h-5 bg-gray-200 rounded border-2 border-gray-300 transition-all duration-200 peer-checked:bg-emerald-500 peer-checked:border-emerald-500"></div>
+                        <i class="fas fa-check text-white text-xs absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 opacity-0 peer-checked:opacity-100 transition-opacity duration-200"></i>
+                    </div>
+                    <span class="text-sm text-gray-600">
+                        I agree to the 
+                        <a href="#" class="text-emerald-600 hover:text-emerald-700 font-medium">Terms of Service</a> 
+                        and 
+                        <a href="#" class="text-emerald-600 hover:text-emerald-700 font-medium">Privacy Policy</a>
+                    </span>
+                </label>
+
+                <label class="flex items-start space-x-3 cursor-pointer">
+                    <div class="relative mt-1">
+                        <input type="checkbox" class="sr-only" id="newsletter">
+                        <div class="w-5 h-5 bg-gray-200 rounded border-2 border-gray-300 transition-all duration-200 peer-checked:bg-emerald-500 peer-checked:border-emerald-500"></div>
+                        <i class="fas fa-check text-white text-xs absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 opacity-0 peer-checked:opacity-100 transition-opacity duration-200"></i>
+                    </div>
+                    <span class="text-sm text-gray-600">
+                        Send me educational updates and resources (optional)
+                    </span>
+                </label>
+            </div>
+
+            <button type="submit" 
+                    class="w-full bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white py-4 rounded-2xl font-semibold transition-all duration-300 hover:scale-105 hover:shadow-xl flex items-center justify-center space-x-3 group/btn">
+                <i class="fas fa-user-plus group-hover/btn:scale-110 transition-transform"></i>
+                <span>Create My Account</span>
+            </button>
+        </form>
+
+        <!-- Error Message -->
+        <div id="error-message" class="error-message bg-red-50 border border-red-200 rounded-2xl p-4"></div>
+
+        <!-- Divider -->
+        <div class="relative flex items-center justify-center">
+            <div class="flex-grow border-t border-gray-300"></div>
+            <span class="px-4 text-sm text-gray-500 bg-white/80 font-medium">Or sign up with</span>
+            <div class="flex-grow border-t border-gray-300"></div>
+        </div>
+
+        <!-- Social Signup -->
+        <button id="google-login-btn" 
+                class="w-full flex items-center justify-center px-4 py-4 border-2 border-gray-300 rounded-2xl bg-white hover:bg-gray-50 transition-all duration-300 hover:scale-105 hover:shadow-lg group">
+            <i class="fab fa-google text-red-500 text-xl mr-3 group-hover:scale-110 transition-transform"></i>
+            <span class="font-semibold text-gray-700">Continue with Google</span>
+        </button>
+
+        <!-- Login Link -->
+        <div class="text-center pt-4">
+            <p class="text-gray-600">
+                Already have an account?
+                <a href="login.html" class="font-semibold text-blue-600 hover:text-blue-700 transition-colors duration-200 group">
+                    Sign in
+                    <i class="fas fa-arrow-right ml-1 group-hover:translate-x-1 transition-transform"></i>
+                </a>
+            </p>
+        </div>
+
+        <!-- Benefits -->
+        <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 mt-6">
+            <h3 class="font-semibold text-emerald-800 mb-3 flex items-center">
+                <i class="fas fa-gift text-emerald-600 mr-2"></i>
+                Start your learning journey
+            </h3>
+            <ul class="space-y-2 text-sm text-emerald-700">
+                <li class="flex items-center space-x-2">
+                    <i class="fas fa-check text-emerald-500 text-xs"></i>
+                    <span>Access to all past papers</span>
+                </li>
+                <li class="flex items-center space-x-2">
+                    <i class="fas fa-check text-emerald-500 text-xs"></i>
+                    <span>Latest exam schedules</span>
+                </li>
+                <li class="flex items-center space-x-2">
+                    <i class="fas fa-check text-emerald-500 text-xs"></i>
+                    <span>Personalized dashboard</span>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <script type="module" src="auth.js"></script>
+    
+    <script>
+        // Password visibility toggle
+        document.addEventListener('DOMContentLoaded', () => {
+            const passwordInput = document.getElementById('password');
+            const confirmPasswordInput = document.getElementById('confirm-password');
+            const toggleButton = passwordInput.nextElementSibling;
+            
+            toggleButton.addEventListener('click', () => {
+                const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+                passwordInput.setAttribute('type', type);
+                confirmPasswordInput.setAttribute('type', type);
+                toggleButton.innerHTML = type === 'password' ? '<i class="fas fa-eye"></i>' : '<i class="fas fa-eye-slash"></i>';
+            });
+
+            // Custom checkbox behavior
+            const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+            checkboxes.forEach(checkbox => {
+                const customCheckbox = checkbox.previousElementSibling;
+                customCheckbox.addEventListener('click', () => {
+                    checkbox.checked = !checkbox.checked;
+                });
+            });
+
+            // Password strength indicator (simplified)
+            passwordInput.addEventListener('input', () => {
+                const password = passwordInput.value;
+                const indicators = document.querySelectorAll('.flex.items-center.space-x-2 .w-2');
+                
+                // Reset all indicators
+                indicators.forEach(indicator => {
+                    indicator.className = 'w-2 h-2 bg-gray-300 rounded-full';
+                });
+
+                // Update based on password strength
+                if (password.length >= 8) {
+                    indicators[0].className = 'w-2 h-2 bg-emerald-500 rounded-full';
+                }
+                if (/[A-Z]/.test(password)) {
+                    indicators[1].className = 'w-2 h-2 bg-emerald-500 rounded-full';
+                }
+                if (/\d/.test(password)) {
+                    indicators[2].className = 'w-2 h-2 bg-emerald-500 rounded-full';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

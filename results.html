@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exam Results - DE Education</title>
+    <link rel="icon" type="image/png" href="logo.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gradient-to-br from-gray-50 to-yellow-50/30">
+    <div class="flex h-screen">
+        <!-- Enhanced Sidebar -->
+        <aside class="w-64 bg-gradient-to-b from-emerald-800 to-emerald-900 text-white flex flex-col shadow-2xl">
+            <div class="p-4 border-b border-emerald-700/50 sidebar-logo">
+                <a href="index.html" class="flex items-center space-x-3">
+                    <img src="images/logo-white.png" alt="DE Education Logo" class="h-10">
+                    <span class="text-xl font-bold">Education</span>
+                </a>
+            </div>
+            <nav class="flex-grow p-4">
+                <a href="index.html" class="nav-link group">
+                    <i class="fas fa-home group-hover:scale-110"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="papers.html" class="nav-link group">
+                    <i class="fas fa-file-alt group-hover:scale-110"></i>
+                    <span>Past Papers</span>
+                </a>
+                <a href="timetables.html" class="nav-link group">
+                    <i class="fas fa-calendar-alt group-hover:scale-110"></i>
+                    <span>Timetables</span>
+                </a>
+                <a href="results.html" class="nav-link active group">
+                    <i class="fas fa-poll group-hover:scale-110"></i>
+                    <span>Exam Results</span>
+                </a>
+                <a href="notices.html" class="nav-link group">
+                    <i class="fas fa-bullhorn group-hover:scale-110"></i>
+                    <span>Notices</span>
+                </a>
+                <a href="contact.html" class="nav-link group">
+                    <i class="fas fa-envelope group-hover:scale-110"></i>
+                    <span>Contact Us</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="flex-1 flex flex-col overflow-hidden">
+            <!-- Enhanced Header -->
+            <header class="bg-white/80 backdrop-blur-lg shadow-lg p-4 flex justify-between items-center border-b border-gray-200/60">
+                <div>
+                    <h2 class="text-2xl font-bold bg-gradient-to-r from-emerald-600 to-yellow-600 bg-clip-text text-transparent">Check Exam Results</h2>
+                    <p class="text-sm text-gray-500 mt-1">Access official examination results from Department of Examinations</p>
+                </div>
+                <div class="relative">
+                    <button id="user-menu-button" class="flex items-center space-x-3 bg-white/80 backdrop-blur-sm px-4 py-2 rounded-2xl shadow-lg border border-gray-200/60 hover:shadow-xl transition-all duration-300">
+                        <img id="user-avatar" src="" alt="User Avatar" class="w-10 h-10 rounded-full border-2 border-white shadow-lg">
+                        <span id="user-name" class="font-semibold text-gray-800">Loading...</span>
+                        <i class="fas fa-chevron-down text-gray-400 text-sm"></i>
+                    </button>
+                    <div id="user-menu" class="hidden absolute right-0 mt-3 w-48 bg-white/95 backdrop-blur-lg rounded-2xl shadow-2xl border border-gray-200/60 py-2 z-10">
+                        <a href="my-account.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-emerald-50/80 transition-all duration-200">My Account</a>
+                        <a href="#" id="logout-btn" class="block px-4 py-2 text-sm text-gray-700 hover:bg-red-50/80 transition-all duration-200">Logout</a>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Enhanced Page Content -->
+            <main id="main-content" class="flex-grow p-6 overflow-auto opacity-0">
+                <div class="max-w-4xl mx-auto space-y-8">
+                    <!-- Info Banner -->
+                    <div class="card group hover:shadow-2xl transition-all duration-500 bg-gradient-to-r from-blue-50 to-indigo-50/50 border border-blue-200/60">
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 bg-blue-500 rounded-xl flex items-center justify-center mr-4 flex-shrink-0 group-hover:scale-110 transition-transform">
+                                <i class="fas fa-info-circle text-white text-lg"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-blue-800 mb-2">Official Results Portal</h3>
+                                <p class="text-blue-700">Click on the links below to check the latest results directly from the official Department of Examinations website. These are secure, official links that will redirect you to the government results portal.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Results Links -->
+                    <div class="space-y-6">
+                        <!-- A/L Results -->
+                        <a href="https://www.doenets.lk/examresults" target="_blank" class="result-link group hover:shadow-2xl transition-all duration-500">
+                            <div class="flex items-start space-x-6">
+                                <div class="w-16 h-16 bg-gradient-to-br from-purple-500 to-purple-600 rounded-2xl flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
+                                    <i class="fas fa-graduation-cap text-white text-2xl"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <h3 class="text-xl font-bold text-gray-800 group-hover:text-purple-700 mb-2">G.C.E. Advanced Level Results</h3>
+                                    <p class="text-gray-600 mb-3">Check your G.C.E. Advanced Level examination results with index number and other required details.</p>
+                                    <div class="flex flex-wrap gap-2">
+                                        <span class="bg-purple-100 text-purple-700 text-xs px-3 py-1 rounded-full font-medium">Official</span>
+                                        <span class="bg-green-100 text-green-700 text-xs px-3 py-1 rounded-full font-medium">Secure</span>
+                                        <span class="bg-blue-100 text-blue-700 text-xs px-3 py-1 rounded-full font-medium">Real-time</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <span class="text-purple-600 font-semibold text-sm group-hover:translate-x-1 transition-transform">View Results</span>
+                                <i class="fas fa-external-link-alt text-purple-500 text-lg group-hover:scale-110 transition-transform"></i>
+                            </div>
+                        </a>
+
+                        <!-- GIT Results -->
+                        <a href="https://www.results.exams.gov.lk/viewresultsforexam.htm" target="_blank" class="result-link group hover:shadow-2xl transition-all duration-500">
+                            <div class="flex items-start space-x-6">
+                                <div class="w-16 h-16 bg-gradient-to-br from-green-500 to-green-600 rounded-2xl flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
+                                    <i class="fas fa-laptop-code text-white text-2xl"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <h3 class="text-xl font-bold text-gray-800 group-hover:text-green-700 mb-2">General Information Technology (GIT) Results</h3>
+                                    <p class="text-gray-600 mb-3">Access General Information Technology examination results through the official government portal.</p>
+                                    <div class="flex flex-wrap gap-2">
+                                        <span class="bg-green-100 text-green-700 text-xs px-3 py-1 rounded-full font-medium">IT Exams</span>
+                                        <span class="bg-yellow-100 text-yellow-700 text-xs px-3 py-1 rounded-full font-medium">Certification</span>
+                                        <span class="bg-blue-100 text-blue-700 text-xs px-3 py-1 rounded-full font-medium">Digital</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <span class="text-green-600 font-semibold text-sm group-hover:translate-x-1 transition-transform">Check Results</span>
+                                <i class="fas fa-external-link-alt text-green-500 text-lg group-hover:scale-110 transition-transform"></i>
+                            </div>
+                        </a>
+
+                        <!-- O/L Results -->
+                        <a href="https://www.doenets.lk/examresults" target="_blank" class="result-link group hover:shadow-2xl transition-all duration-500">
+                            <div class="flex items-start space-x-6">
+                                <div class="w-16 h-16 bg-gradient-to-br from-orange-500 to-orange-600 rounded-2xl flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
+                                    <i class="fas fa-school text-white text-2xl"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <h3 class="text-xl font-bold text-gray-800 group-hover:text-orange-700 mb-2">G.C.E. Ordinary Level Results</h3>
+                                    <p class="text-gray-600 mb-3">View G.C.E. Ordinary Level examination results with your index number and personal details.</p>
+                                    <div class="flex flex-wrap gap-2">
+                                        <span class="bg-orange-100 text-orange-700 text-xs px-3 py-1 rounded-full font-medium">O/L</span>
+                                        <span class="bg-red-100 text-red-700 text-xs px-3 py-1 rounded-full font-medium">Important</span>
+                                        <span class="bg-blue-100 text-blue-700 text-xs px-3 py-1 rounded-full font-medium">National</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <span class="text-orange-600 font-semibold text-sm group-hover:translate-x-1 transition-transform">Access Portal</span>
+                                <i class="fas fa-external-link-alt text-orange-500 text-lg group-hover:scale-110 transition-transform"></i>
+                            </div>
+                        </a>
+                    </div>
+
+                    <!-- Important Notes -->
+                    <div class="card group hover:shadow-2xl transition-all duration-500 bg-gradient-to-r from-amber-50 to-yellow-50/50 border border-amber-200/60">
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 bg-amber-500 rounded-xl flex items-center justify-center mr-4 flex-shrink-0 group-hover:scale-110 transition-transform">
+                                <i class="fas fa-shield-alt text-white text-lg"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-amber-800 mb-3">Security & Privacy Notice</h3>
+                                <ul class="space-y-3 text-amber-700">
+                                    <li class="flex items-start">
+                                        <i class="fas fa-lock text-amber-500 mt-1 mr-3 flex-shrink-0"></i>
+                                        <span>Always verify you are on the official government website (doenets.lk or exams.gov.lk)</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-user-shield text-amber-500 mt-1 mr-3 flex-shrink-0"></i>
+                                        <span>Never share your personal information on unofficial websites</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-clock text-amber-500 mt-1 mr-3 flex-shrink-0"></i>
+                                        <span>Results are typically available 2-3 months after the examination</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-phone-alt text-amber-500 mt-1 mr-3 flex-shrink-0"></i>
+                                        <span>Contact your school or the Department of Examinations for any result discrepancies</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+    <script type="module" src="auth.js"></script>
+    <script type="module" src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Past Papers - DE Education</title>
+    <link rel="icon" type="image/png" href="logo.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gradient-to-br from-gray-50 to-blue-50/30">
+    <div class="flex h-screen">
+        <!-- Enhanced Sidebar -->
+        <aside class="w-64 bg-gradient-to-b from-emerald-800 to-emerald-900 text-white flex flex-col shadow-2xl">
+            <div class="p-4 border-b border-emerald-700/50 sidebar-logo">
+                <a href="index.html" class="flex items-center space-x-3">
+                    <img src="images/logo-white.png" alt="DE Education Logo" class="h-10">
+                    <span class="text-xl font-bold">Education</span>
+                </a>
+            </div>
+            <nav class="flex-grow p-4">
+                <a href="index.html" class="nav-link group">
+                    <i class="fas fa-home group-hover:scale-110"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="papers.html" class="nav-link active group">
+                    <i class="fas fa-file-alt group-hover:scale-110"></i>
+                    <span>Past Papers</span>
+                </a>
+                <a href="timetables.html" class="nav-link group">
+                    <i class="fas fa-calendar-alt group-hover:scale-110"></i>
+                    <span>Timetables</span>
+                </a>
+                <a href="results.html" class="nav-link group">
+                    <i class="fas fa-poll group-hover:scale-110"></i>
+                    <span>Exam Results</span>
+                </a>
+                <a href="notices.html" class="nav-link group">
+                    <i class="fas fa-bullhorn group-hover:scale-110"></i>
+                    <span>Notices</span>
+                </a>
+                <a href="contact.html" class="nav-link group">
+                    <i class="fas fa-envelope group-hover:scale-110"></i>
+                    <span>Contact Us</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="flex-1 flex flex-col overflow-hidden">
+            <!-- Enhanced Header -->
+            <header class="bg-white/80 backdrop-blur-lg shadow-lg p-4 flex justify-between items-center border-b border-gray-200/60">
+                <div>
+                    <h2 class="text-2xl font-bold bg-gradient-to-r from-emerald-600 to-blue-600 bg-clip-text text-transparent">Past Papers & Marking Schemes</h2>
+                    <p class="text-sm text-gray-500 mt-1">Access previous exam papers and marking schemes</p>
+                </div>
+                <div class="relative">
+                    <button id="user-menu-button" class="flex items-center space-x-3 bg-white/80 backdrop-blur-sm px-4 py-2 rounded-2xl shadow-lg border border-gray-200/60 hover:shadow-xl transition-all duration-300">
+                        <img id="user-avatar" src="" alt="User Avatar" class="w-10 h-10 rounded-full border-2 border-white shadow-lg">
+                        <span id="user-name" class="font-semibold text-gray-800">Loading...</span>
+                        <i class="fas fa-chevron-down text-gray-400 text-sm"></i>
+                    </button>
+                    <div id="user-menu" class="hidden absolute right-0 mt-3 w-48 bg-white/95 backdrop-blur-lg rounded-2xl shadow-2xl border border-gray-200/60 py-2 z-10">
+                        <a href="my-account.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-emerald-50/80 transition-all duration-200">My Account</a>
+                        <a href="#" id="logout-btn" class="block px-4 py-2 text-sm text-gray-700 hover:bg-red-50/80 transition-all duration-200">Logout</a>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Enhanced Page Content -->
+            <main id="main-content" class="flex-grow p-6 overflow-auto opacity-0">
+                <div class="max-w-7xl mx-auto space-y-8">
+                    <!-- Step 1: Stream Selection -->
+                    <div class="card group hover:shadow-2xl transition-all duration-500">
+                        <div class="flex items-center mb-6">
+                            <div class="w-8 h-8 bg-emerald-500 rounded-full flex items-center justify-center text-white font-bold mr-3">1</div>
+                            <h3 class="text-xl font-bold text-gray-800">Select Your Stream</h3>
+                        </div>
+                        <div id="stream-selection" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                            <button class="stream-card group/card bg-gradient-to-br from-blue-500 to-blue-600 text-white hover:from-blue-600 hover:to-blue-700" data-stream="science">
+                                <div class="w-16 h-16 bg-white/20 rounded-2xl flex items-center justify-center mb-4 group-hover/card:scale-110 transition-transform">
+                                    <i class="fas fa-flask text-2xl"></i>
+                                </div>
+                                <h4 class="text-lg font-semibold mb-2">Science</h4>
+                                <p class="text-blue-100 text-sm opacity-0 group-hover/card:opacity-100 transition-opacity">Physics, Chemistry, Biology</p>
+                            </button>
+                            <button class="stream-card group/card bg-gradient-to-br from-green-500 to-green-600 text-white hover:from-green-600 hover:to-green-700" data-stream="commerce">
+                                <div class="w-16 h-16 bg-white/20 rounded-2xl flex items-center justify-center mb-4 group-hover/card:scale-110 transition-transform">
+                                    <i class="fas fa-chart-line text-2xl"></i>
+                                </div>
+                                <h4 class="text-lg font-semibold mb-2">Commerce</h4>
+                                <p class="text-green-100 text-sm opacity-0 group-hover/card:opacity-100 transition-opacity">Accounting, Business, Economics</p>
+                            </button>
+                            <button class="stream-card group/card bg-gradient-to-br from-purple-500 to-purple-600 text-white hover:from-purple-600 hover:to-purple-700" data-stream="arts">
+                                <div class="w-16 h-16 bg-white/20 rounded-2xl flex items-center justify-center mb-4 group-hover/card:scale-110 transition-transform">
+                                    <i class="fas fa-palette text-2xl"></i>
+                                </div>
+                                <h4 class="text-lg font-semibold mb-2">Arts</h4>
+                                <p class="text-purple-100 text-sm opacity-0 group-hover/card:opacity-100 transition-opacity">Languages, History, Geography</p>
+                            </button>
+                            <button class="stream-card group/card bg-gradient-to-br from-orange-500 to-orange-600 text-white hover:from-orange-600 hover:to-orange-700" data-stream="technology">
+                                <div class="w-16 h-16 bg-white/20 rounded-2xl flex items-center justify-center mb-4 group-hover/card:scale-110 transition-transform">
+                                    <i class="fas fa-cogs text-2xl"></i>
+                                </div>
+                                <h4 class="text-lg font-semibold mb-2">Technology</h4>
+                                <p class="text-orange-100 text-sm opacity-0 group-hover/card:opacity-100 transition-opacity">Engineering, ICT, Bio-Systems</p>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Subject Selection -->
+                    <div id="subject-selection" class="card group hover:shadow-2xl transition-all duration-500 hidden opacity-0 transform translate-y-4">
+                        <div class="flex items-center mb-6">
+                            <div class="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center text-white font-bold mr-3">2</div>
+                            <h3 class="text-xl font-bold text-gray-800">Select Your Subject</h3>
+                        </div>
+                        <div id="subject-list" class="flex flex-wrap gap-4"></div>
+                    </div>
+
+                    <!-- Step 3: Papers Display -->
+                    <div id="papers-display" class="card group hover:shadow-2xl transition-all duration-500 hidden opacity-0 transform translate-y-4">
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 bg-green-500 rounded-full flex items-center justify-center text-white font-bold mr-3">3</div>
+                                <h3 id="papers-title" class="text-xl font-bold text-gray-800">Papers</h3>
+                            </div>
+                            <button id="back-to-subjects" class="text-emerald-600 hover:text-emerald-700 font-medium text-sm flex items-center group">
+                                <i class="fas fa-arrow-left mr-2 group-hover:-translate-x-1 transition-transform"></i>
+                                Back to Subjects
+                            </button>
+                        </div>
+                        <div class="overflow-x-auto rounded-2xl border border-gray-200/60">
+                            <table class="min-w-full divide-y divide-gray-200/60">
+                                <thead class="bg-gradient-to-r from-gray-50 to-gray-100/80">
+                                    <tr>
+                                        <th class="th rounded-tl-2xl">Year</th>
+                                        <th class="th">Paper</th>
+                                        <th class="th rounded-tr-2xl">Marking Scheme</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="papers-table-body" class="bg-white divide-y divide-gray-200/60"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+    <script type="module" src="auth.js"></script>
+    <script type="module" src="main.js"></script>
+    <script>
+        const streamSubjects = {
+            science: ['Combined Mathematics', 'Physics', 'Chemistry', 'Biology'],
+            commerce: ['Accounting', 'Business Studies', 'Economics'],
+            arts: ['Sinhala', 'History', 'Geography', 'Political Science'],
+            technology: ['Engineering Technology', 'Bio-System Technology', 'Science for Technology', 'ICT']
+        };
+        const papersData = {
+            'Engineering Technology': [
+                { year: 2023, paper: '#', marking: '#' }, 
+                { year: 2022, paper: '#', marking: '#' },
+                { year: 2021, paper: '#', marking: '#' }
+            ],
+            'ICT': [
+                { year: 2023, paper: '#', marking: '#' },
+                { year: 2022, paper: '#', marking: '#' }
+            ],
+            'Combined Mathematics': [
+                { year: 2023, paper: '#', marking: '#' },
+                { year: 2022, paper: '#', marking: '#' }
+            ],
+            'Physics': [
+                { year: 2023, paper: '#', marking: '#' }
+            ],
+            'Accounting': [
+                { year: 2023, paper: '#', marking: '#' }
+            ]
+        };
+
+        const streamSelection = document.getElementById('stream-selection');
+        const subjectSelection = document.getElementById('subject-selection');
+        const papersDisplay = document.getElementById('papers-display');
+        const subjectList = document.getElementById('subject-list');
+        const papersTitle = document.getElementById('papers-title');
+        const papersTableBody = document.getElementById('papers-table-body');
+        const backToSubjects = document.getElementById('back-to-subjects');
+        let activeStreamCard = null;
+
+        streamSelection.addEventListener('click', (e) => {
+            const card = e.target.closest('.stream-card');
+            if (!card) return;
+
+            if (activeStreamCard) activeStreamCard.classList.remove('active');
+            activeStreamCard = card;
+            activeStreamCard.classList.add('active');
+
+            const stream = card.dataset.stream;
+            const subjects = streamSubjects[stream];
+            
+            // Hide papers display
+            papersDisplay.classList.add('hidden');
+            papersDisplay.classList.remove('fade-in-up');
+            
+            // Show subject selection with animation
+            subjectSelection.classList.remove('hidden');
+            setTimeout(() => {
+                subjectSelection.classList.add('fade-in-up');
+                subjectSelection.style.opacity = '1';
+                subjectSelection.style.transform = 'translateY(0)';
+            }, 50);
+
+            // Populate subjects
+            subjectList.innerHTML = subjects ? subjects.map(s => `
+                <button class="subject-btn group/btn bg-gradient-to-br from-gray-50 to-gray-100 hover:from-emerald-50 hover:to-emerald-100 border-2 border-gray-200 hover:border-emerald-300 rounded-2xl p-6 text-center transition-all duration-300 hover:scale-105 hover:shadow-lg" data-subject="${s}">
+                    <div class="w-12 h-12 bg-emerald-500 rounded-xl flex items-center justify-center mx-auto mb-3 group-hover/btn:scale-110 transition-transform">
+                        <i class="fas fa-book text-white text-lg"></i>
+                    </div>
+                    <h4 class="font-semibold text-gray-800 group-hover/btn:text-emerald-700">${s}</h4>
+                    <p class="text-sm text-gray-500 mt-2 group-hover/btn:text-emerald-600">Click to view papers</p>
+                </button>
+            `).join('') : `<p class="text-gray-500 col-span-full text-center py-8">No subjects found for this stream.</p>`;
+        });
+
+        subjectList.addEventListener('click', (e) => {
+            const btn = e.target.closest('.subject-btn');
+            if (!btn) return;
+
+            const subject = btn.dataset.subject;
+            const subjectPapers = papersData[subject];
+            
+            papersTitle.textContent = `${subject} Papers`;
+            
+            // Show papers display with animation
+            papersDisplay.classList.remove('hidden');
+            setTimeout(() => {
+                papersDisplay.classList.add('fade-in-up');
+                papersDisplay.style.opacity = '1';
+                papersDisplay.style.transform = 'translateY(0)';
+            }, 50);
+
+            // Populate papers table
+            papersTableBody.innerHTML = subjectPapers ? subjectPapers.map(p => `
+                <tr class="hover:bg-gray-50/80 transition-colors duration-200">
+                    <td class="td font-semibold text-gray-700">${p.year}</td>
+                    <td class="td">
+                        <a href="${p.paper}" class="link group/link inline-flex items-center space-x-2 bg-blue-50 hover:bg-blue-100 px-4 py-2 rounded-xl transition-all duration-300">
+                            <i class="fas fa-download text-blue-600 group-hover/link:scale-110"></i>
+                            <span>Download Paper</span>
+                        </a>
+                    </td>
+                    <td class="td">
+                        <a href="${p.marking}" class="link group/link inline-flex items-center space-x-2 bg-green-50 hover:bg-green-100 px-4 py-2 rounded-xl transition-all duration-300">
+                            <i class="fas fa-download text-green-600 group-hover/link:scale-110"></i>
+                            <span>Download Marking</span>
+                        </a>
+                    </td>
+                </tr>
+            `).join('') : `
+                <tr>
+                    <td colspan="3" class="text-center py-12">
+                        <div class="w-24 h-24 bg-gray-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-file-alt text-gray-400 text-3xl"></i>
+                        </div>
+                        <h4 class="text-lg font-semibold text-gray-600 mb-2">No Papers Available</h4>
+                        <p class="text-gray-500">Papers for ${subject} will be added soon.</p>
+                    </td>
+                </tr>
+            `;
+        });
+
+        // Back to subjects functionality
+        backToSubjects.addEventListener('click', () => {
+            papersDisplay.classList.remove('fade-in-up');
+            papersDisplay.classList.add('hidden');
+            subjectSelection.classList.add('fade-in-up');
+        });
+    </script>
+    <style>
+        .stream-card, .subject-btn { 
+            padding: 2rem 1.5rem; 
+            border-radius: 1.5rem; 
+            cursor: pointer; 
+            transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1); 
+            text-align: center; 
+            position: relative;
+            overflow: hidden;
+            border: 2px solid transparent;
+        }
+        .stream-card::before, .subject-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left 0.6s;
+        }
+        .stream-card:hover::before, .subject-btn:hover::before {
+            left: 100%;
+        }
+        .stream-card:hover, .subject-btn:hover { 
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+        .stream-card.active { 
+            transform: scale(1.05);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            border-color: rgba(255,255,255,0.5);
+        }
+        .th { 
+            padding: 1.25rem 1.5rem; 
+            text-align: left; 
+            font-size: 0.75rem; 
+            font-weight: 600; 
+            color: #6b7280; 
+            text-transform: uppercase;
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+        }
+        .td { 
+            padding: 1.5rem 1.5rem; 
+            white-space: nowrap; 
+        }
+        .link { 
+            color: #059669; 
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+    </style>
+</body>
+</html>
